@@ -1,0 +1,56 @@
+manul-od-check 0.1.0: read-only, GET requests only, no telemetry
+
+Key
+  works        yes
+  mode         remote (https://api.opendental.com/api/v1)
+  practice     Relaxation Dental
+  pace         enterprise (read from the key's permissions): 500 ms between requests, pages up to 1,000 rows
+
+Open Dental version
+  version      26.2.9.0
+  documented   every family is available from a version at or below yours (highest minimum: 24.4.24, paysplits)
+  Manul target 25.x or later (Manul's own target, not an Open Dental rule): met
+
+Families
+  family         can read  rows
+  appointments   yes       51
+  procedurelogs  yes       200
+  claims         yes       15
+  claimprocs     yes       140
+  claimpayments  yes       4
+  payments       yes       10
+  paysplits      yes       12
+  Rows are counted with one-row probes, not by reading every page. The count is exact unless rows are added or deleted during the run.
+
+First load and reconcile of the families above (remote mode, 466 ms per request, measured in this run)
+  throttle and page size                load requests  load time  reconcile requests  reconcile time
+  5 s, 100-row pages (ReadAll only)     52             4.3 min    45                  3.8 min
+  1 s, 100-row pages (any paid tier)    52             52 s       45                  45 s
+  500 ms, 100-row pages (Enterprise)    52             26 s       45                  23 s
+  500 ms, 1,000-row pages (Enterprise)  49             25 s       42                  21 s            <- your key
+  Each load starts with 4 identity reads and 1 clock read per family, each reconcile with the 4
+  identity reads. Confirming deleted rows costs more, see the notes. A request costs the larger of
+  the throttle and its real time.
+
+Sync notes for this practice
+  - claimprocs (140 rows) and paysplits (12 rows) have no change filter. A sync cannot ask what
+    changed, so it reads the whole list each time: about 4 requests, 2 s per pass at this key's
+    pace. [D-14, E-25]
+  - Payments can be filtered only by DateEntry, a date with no time. A filtered read shows new
+    payments. An edit to an older payment does not show in it, and only a comparison with a full
+    read finds it. [D-12, E-26]
+  - A deleted claim, claim payment or pay split leaves no row and no timestamp behind, so no filter
+    shows it. It is noticed only when a row you stored is missing from a full read. Procedure logs
+    are the exception: a deleted procedure stays in the list with status D. [E-30, D-19]
+  - Do not call a row deleted because one read missed it. Ask for it by id (for example GET
+    /claims/{id}), and only a 404 means it is gone. Payments and pay splits have no single-row GET,
+    so confirming them takes a second full read: about 4 requests, 2 s. [D-20, E-37, E-38, E-39]
+  - Open Dental does not reject a filter it does not support. It ignores the parameter and returns
+    every row, so a misspelled or unsupported filter looks like success. On this server, claimprocs
+    with SecDateTEdit set to the year 2999 returned rows, so that filter is ignored here. Check each
+    returned row's stamp against the filter you sent. [E-24, D-09]
+  - Change stamps carry no time zone, and an hour of them can repeat when the clocks go back. Read
+    from a couple of hours before your last high-water mark, not exactly at it. [E-32, D-13]
+
+Checked with 68 GET requests in 41 s. This output holds counts only: no patient value was printed or kept.
+Want the sync written for you? Manul (unofficial, not affiliated with Open Dental): https://manul.gumroad.com/l/manul

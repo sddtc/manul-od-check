@@ -1,0 +1,17 @@
+
+> manul-od-check@0.1.0 test:live
+> npm run build && MANUL_OD_LIVE=1 node --test --test-reporter=spec "dist/test/live/*.test.js"
+
+
+> manul-od-check@0.1.0 build
+> rm -rf dist && tsc -p tsconfig.json
+
+✔ live > the checker run against the public test database reads all seven families and counts them correctly (58315.571417ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58360.338583

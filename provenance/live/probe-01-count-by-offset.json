@@ -1,0 +1,91 @@
+{
+  "probe": "probe-01-count-by-offset",
+  "ranAt": "2026-12-07T01:55:51.598Z",
+  "families": {
+    "appointments": {
+      "fullReadRows": 51,
+      "fullReadPages": 1,
+      "probeCount": {
+        "kind": "exact",
+        "rows": 51
+      },
+      "probeRequests": 8,
+      "agrees": true
+    },
+    "procedurelogs": {
+      "fullReadRows": 200,
+      "fullReadPages": 3,
+      "probeCount": {
+        "kind": "exact",
+        "rows": 200
+      },
+      "probeRequests": 12,
+      "agrees": true
+    },
+    "claims": {
+      "fullReadRows": 15,
+      "fullReadPages": 1,
+      "probeCount": {
+        "kind": "exact",
+        "rows": 15
+      },
+      "probeRequests": 8,
+      "agrees": true
+    },
+    "claimprocs": {
+      "fullReadRows": 140,
+      "fullReadPages": 2,
+      "probeCount": {
+        "kind": "exact",
+        "rows": 140
+      },
+      "probeRequests": 12,
+      "agrees": true
+    },
+    "claimpayments": {
+      "fullReadRows": 4,
+      "fullReadPages": 1,
+      "probeCount": {
+        "kind": "exact",
+        "rows": 4
+      },
+      "probeRequests": 8,
+      "agrees": true
+    },
+    "payments": {
+      "fullReadRows": 10,
+      "fullReadPages": 1,
+      "probeCount": {
+        "kind": "exact",
+        "rows": 10
+      },
+      "probeRequests": 8,
+      "agrees": true
+    },
+    "paysplits": {
+      "fullReadRows": 12,
+      "fullReadPages": 1,
+      "probeCount": {
+        "kind": "exact",
+        "rows": 12
+      },
+      "probeRequests": 8,
+      "agrees": true
+    }
+  },
+  "notes": {
+    "securityperms": {
+      "status": 200,
+      "tierDetected": "enterprise"
+    },
+    "claimprocsFutureSecDateTEdit": {
+      "status": 200,
+      "rowsReturnedWithLimit1": 1
+    },
+    "claimsFutureSecDateTEdit": {
+      "status": 200,
+      "rowsReturnedWithLimit1": 0
+    }
+  },
+  "requests": 77
+}
