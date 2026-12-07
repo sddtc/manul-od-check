@@ -36,7 +36,8 @@
     "test": "npm run build && node --test --test-reporter=spec \"dist/test/unit/*.test.js\"",
     "test:live": "npm run build && MANUL_OD_LIVE=1 node --test --test-reporter=spec \"dist/test/live/*.test.js\"",
     "prepack": "npm run build",
-    "docs": "npm run build && node scripts/gen-capacity-doc.mjs"
+    "docs": "npm run build && node scripts/gen-capacity-doc.mjs",
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

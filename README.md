@@ -7,10 +7,10 @@ A free, read-only command-line checker for Open Dental API sync readiness. You r
 ```sh
 export OD_DEVELOPER_KEY=...   # your Open Dental developer key
 export OD_CUSTOMER_KEY=...    # the practice's customer key
-npx manul-od-check
+npx github:sddtc/manul-od-check
 ```
 
-With no keys, `npx manul-od-check --test-database` runs against Open Dental's public test database with the keys Open Dental publishes for it. If you run in a terminal and the variables are unset, it asks for the keys with hidden input.
+With no keys, `npx github:sddtc/manul-od-check --test-database` runs against Open Dental's public test database with the keys Open Dental publishes for it. If you run in a terminal and the variables are unset, it asks for the keys with hidden input.
 
 Needs Node 20.3 or later. No runtime dependencies. MIT licensed.
 
@@ -26,7 +26,7 @@ The output holds counts only, and no patient value. There is no telemetry.
 
 ## Sample output
 
-A real run of `npx manul-od-check --test-database` from the packed tarball, installed into an empty folder. The public test database is shared and changes, so your counts will differ.
+A real run of `manul-od-check --test-database` from the packed tarball, installed into an empty folder. The public test database is shared and changes, so your counts will differ.
 
 ```text
 manul-od-check 0.1.0: read-only, GET requests only, no telemetry
